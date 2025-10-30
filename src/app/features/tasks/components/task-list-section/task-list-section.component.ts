@@ -1,21 +1,21 @@
+import { Component, inject } from '@angular/core';
+import { TaskCardComponent } from '../task-card/task-card.component';
 import {
-  CdkDrag,
   CdkDragDrop,
-  CdkDropList,
   moveItemInArray,
   transferArrayItem,
+  CdkDrag,
+  CdkDropList,
 } from '@angular/cdk/drag-drop';
-import { AsyncPipe, JsonPipe } from '@angular/common';
-import { Component, inject } from '@angular/core';
-import { TaskStatusEnum } from '../../enums/task-status.enum';
-import { ITask } from '../../interfaces/task.interface';
-import { TaskService } from '../../services/task.service';
-import { TaskStatus } from '../../types/task-status';
-import { TaskCardComponent } from '../task-card/task-card.component';
+import { AsyncPipe } from '@angular/common';
+import { TaskService } from '../../../../core/services/task.service';
+import { TaskStatusEnum } from '../../../../domain/tasks/enums/task-status.enum';
+import { ITask } from '../../../../domain/tasks/interfaces/task.interface';
+import { TaskStatus } from '../../../../domain/tasks/types/task-status';
 
 @Component({
   selector: 'app-task-list-section',
-  imports: [TaskCardComponent, CdkDropList, CdkDrag, AsyncPipe, JsonPipe],
+  imports: [TaskCardComponent, CdkDropList, CdkDrag, AsyncPipe],
   templateUrl: './task-list-section.component.html',
   styleUrl: './task-list-section.component.css',
 })
@@ -23,11 +23,17 @@ export class TaskListSectionComponent {
   readonly _taskService = inject(TaskService);
 
   onCardDrop(event: CdkDragDrop<ITask[]>) {
+    console.log('1 - onCardDrop event', event);
+
     this.moveCardToColumn(event);
 
     const taskId = event.item.data.id;
     const taskCurrentStatus = event.item.data.status;
     const droppedColumn = event.container.id;
+
+    console.log('taskId', taskId);
+    console.log('taskCurrentStatus', taskCurrentStatus);
+    console.log('droppedColumn', droppedColumn);
 
     this.updateTaskStatus(taskId, taskCurrentStatus, droppedColumn);
   }
@@ -37,7 +43,11 @@ export class TaskListSectionComponent {
     taskCurrentStatus: TaskStatus,
     droppedColumn: string,
   ) {
+    console.log('2 - updateTaskStatus taskId', taskId);
+    console.log('2 - updateTaskStatus taskCurrentStatus', taskCurrentStatus);
+
     let taskNextStatus: TaskStatus;
+
     switch (droppedColumn) {
       case 'to-do-column':
         taskNextStatus = TaskStatusEnum.TODO;
@@ -49,8 +59,9 @@ export class TaskListSectionComponent {
         taskNextStatus = TaskStatusEnum.DONE;
         break;
       default:
-        throw new Error('Coluna não identificada');
+        throw Error('Coluna não identificada.');
     }
+
     this._taskService.updateTaskStatus(
       taskId,
       taskCurrentStatus,

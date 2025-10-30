@@ -1,9 +1,9 @@
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { Component, ElementRef, inject, ViewChild } from '@angular/core';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
-import { IComment } from '../../interfaces/comment.interface';
-import { ITask } from '../../interfaces/task.interface';
-import { generateUniqueIdWithTimestamp } from '../../utils/generate-unique-id-with-timestamp';
+import { IComment } from '../../../../domain/tasks/interfaces/comment.interface';
+import { generateUniqueIdWithTimestamp } from '../../../../shared/utils/generate-unique-id-with-timestamp';
+import { ITask } from '../../../../domain/tasks/interfaces/task.interface';
 
 @Component({
   selector: 'app-task-comments-modal',
@@ -23,13 +23,13 @@ export class TaskCommentsModalComponent {
   onAddComment() {
     console.log('Comentário: ', this.commentControl.value);
 
-    //criar um comantério
+    // criar um comentário
     const newComment: IComment = {
       id: generateUniqueIdWithTimestamp(),
       description: this.commentControl.value ? this.commentControl.value : '',
     };
 
-    //adicionar o novo comentário à lista de comentários da tarefa
+    // adicionar o novo comentario na lista de comentarios da tarefa
     this._task.comments.unshift(newComment);
 
     // reset no form control
@@ -38,14 +38,15 @@ export class TaskCommentsModalComponent {
     // atualizar a flag/prop se houve alteração nos comentários
     this.taskCommentsChanged = true;
 
-    //focar no input de comentário
+    // focando no elemento de input
     this.commentInputRef.nativeElement.focus();
   }
 
-  onRemoveComment(commentId: String) {
+  onRemoveComment(commentId: string) {
     this._task.comments = this._task.comments.filter(
       (comment) => comment.id !== commentId,
     );
+
     this.taskCommentsChanged = true;
   }
 

@@ -1,8 +1,8 @@
-import { SlicePipe } from '@angular/common';
 import { Component, inject, Input } from '@angular/core';
-import { ITask } from '../../interfaces/task.interface';
-import { ModalControllerService } from '../../services/modal-controller.service';
-import { TaskService } from '../../services/task.service';
+import { SlicePipe } from '@angular/common';
+import { ModalControllerService } from '../../../../core/services/modal-controller.service';
+import { TaskService } from '../../../../core/services/task.service';
+import { ITask } from '../../../../domain/tasks/interfaces/task.interface';
 
 @Component({
   selector: 'app-task-card',
@@ -34,7 +34,7 @@ export class TaskCardComponent {
     });
   }
 
-  openCommentsModal() {
+  openTaskCommentsModal() {
     const dialogRef = this._modalControllerService.openTaskCommentsModal(
       this.task,
     );
@@ -42,7 +42,7 @@ export class TaskCardComponent {
     dialogRef.closed.subscribe((taskCommentsChanged) => {
       if (taskCommentsChanged) {
         // atualizar a fonte de verdade
-        console.log('tarefa atualizada: ', this.task);
+        console.log('tarefa atualizada:', this.task);
         this._taskService.updateTaskComments(
           this.task.id,
           this.task.status,
